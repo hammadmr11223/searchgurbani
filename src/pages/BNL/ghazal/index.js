@@ -1,7 +1,7 @@
 import React, { useEffect }  from 'react';
 import 'react-h5-audio-player/lib/styles.css';
-import BnlPages from '../../components/BnlPages';
-import {useLocalStorage} from '../../hooks/useLocalStorage';
+import BnlPages from '../../../components/BnlPages';
+import {useLocalStorage} from '../../../hooks/useLocalStorage';
 
 
 function Ghazalas() {

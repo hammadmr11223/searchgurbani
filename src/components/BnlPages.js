@@ -29,8 +29,8 @@ import { MultiSelect } from "react-multi-select-component";
 import {Helmet} from "react-helmet";
 import HelmetWrapper from './CommonHelmet';
 import { usePage } from './PageContext';
-import { useRouter } from 'next/router';
-import { useParams } from 'next/navigation';
+/* import { useRouter } from 'next/router'; */
+import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 const BnlPages = (props) => {
@@ -40,7 +40,8 @@ const BnlPages = (props) => {
     const vaar_no = params?.vaar_no;
     const pauri_no = params?.pauri_no;
     const line_no = params?.line_no;
-    const navigate = useRouter();
+    /* const navigate = useRouter(); */
+    const router = useRouter();
     const shareUrl = 'https://searchgurbani.com';
     const title = 'Search Gurbani : Gurbani Website';
     const [loader, setLoader] = useState(false);
@@ -309,6 +310,29 @@ const BnlPages = (props) => {
             return updatedPref;
         });
     };
+
+     const handleClick = (e, item) => {
+    e.preventDefault();
+
+    // Save values from item into localStorage
+    localStorage.setItem('title', item.punjabi);
+    localStorage.setItem('pageTitle', item.pageID);
+
+    // Navigate to dynamic route
+    const url = `/BNL/${props.apiName}/shabad/${item.shabadID}/line/${item.shabadlineID}`;
+    router.push(url);
+  };
+  
+      const handleClickVerse = (e, item) => {
+    e.preventDefault();
+
+
+    // Navigate to dynamic route
+   const url = `/BNL/${props.apiName}/verse/${item.verseID}?line=${item.lineno}`;
+    router.push(url);
+  };
+
+
     /* const handleSelectChange = (event) => {
         const selectedOption = event.target.value;
         console.log('Selected Option:', selectedOption)
@@ -887,8 +911,23 @@ const BnlPages = (props) => {
 
                                                     <div className='socia-share' style={{ marginLeft: '600px' }}>
                                                         <ul>
-                                                            <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate.push(`/bhai-nand-lal/${props.apiName}/shabad/${item.shabadID}/line/${item.shabadlineID}`, { state: { Title: item.punjabi, pageTitle: item.pageID } }) }}>Shabad View</button></li>
-                                                            <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate.push(`/bhai-nand-lal/${props.apiName}/verse/${item.verseID} `,{ state: { line: item.lineno }}) }}>Verse View</button></li>
+                                                     {/*        <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate.push(`/bhai-nand-lal/${props.apiName}/shabad/${item.shabadID}/line/${item.shabadlineID}`, { state: { Title: item.punjabi, pageTitle: item.pageID } }) }}>Shabad View</button></li>
+                                                            <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate.push(`/bhai-nand-lal/${props.apiName}/verse/${item.verseID} `,{ state: { line: item.lineno }}) }}>Verse View</button></li> */}
+
+       <li> <button
+        className="ang-btn"
+        onClick={(e) => handleClick(e, item)} 
+      >
+        Shabad View
+      </button></li>
+       <li> <button
+        className="ang-btn"
+        onClick={(e) => handleClickVerse(e, item)} 
+      >
+        Verse View
+      </button></li>
+                                                          
+
                                                             <li>
                                                                 <a className='soc-icon' onClick={() => handleShareModal('facebook' , item.pageID, item.lineno, item.punjabi,item.translit)} >
                                                                     <Image src={facebook} class="img-fluid donate" alt="Responsive image" />

@@ -900,7 +900,7 @@ function Header(props) {
             {/* Bhai Nand Lal dropdown  */}
             <li>
               <NavDropdown title="Bhai Nand Lal" id="navbarScrollingDropdown">
-                <NavDropdown.Item as={Link} href="/BNL/ghazals">
+                <NavDropdown.Item as={Link} href="/BNL/ghazal">
                   Divan-e-Goya : Ghazals
                 </NavDropdown.Item>
                 <NavDropdown.Item as={Link} href="/bhai-nand-lal/quatrains">
