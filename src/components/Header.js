@@ -903,28 +903,28 @@ function Header(props) {
                 <NavDropdown.Item as={Link} href="/BNL/ghazal">
                   Divan-e-Goya : Ghazals
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/quatrains">
+                <NavDropdown.Item as={Link} href="/BNL/quatrains">
                   Rubaayee
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/zindginama">
+                <NavDropdown.Item as={Link} href="/BNL/zindginama">
                   Zindginama
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/ganjnama">
+                <NavDropdown.Item as={Link} href="/BNL/ganjnama">
                   Ganjnama
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/jot-bikas">
+                <NavDropdown.Item as={Link} href="/BNL/jot-bikas">
                   Jot Bikas(Punjabi)
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/jot-bikas-persian">
+                <NavDropdown.Item as={Link} href="/BNL/jot-bikas-persian">
                   Jot Bikas(Persian)
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/rahitnama">
+                <NavDropdown.Item as={Link} href="/BNL/rahitnama">
                   Rahit Nama
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/tankahnama">
+                <NavDropdown.Item as={Link} href="/BNL/tankahnama">
                   Tankah Nama
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} href="/bhai-nand-lal/search">
+                <NavDropdown.Item as={Link} href="/BNL/search">
                   Search Bhai Nand Lal
                 </NavDropdown.Item>
               </NavDropdown>
