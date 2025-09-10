@@ -132,6 +132,7 @@ const BnlPages = (props) => {
         if (savedPreference) {
             const preferences = JSON.parse(savedPreference);
             setPref(preferences)
+            console.log("new", preferences);
             console.log('social', preferences.transliteration.punctuation);
             setIsSocialShare(preferences.social_flag);
             setIsPunctuation(preferences.transliteration.punctuation);
@@ -653,7 +654,7 @@ const BnlPages = (props) => {
                                             />
                                         </label>
                                     </div>
-                                    <button className='action-btn-main' onClick={() => window.open(`/bhai-nand-lal/${props.apiName}/page/${angNo}/print-view`, 'Bhai Nand Lal', '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
+                                    <button className='action-btn-main' onClick={() => window.open(`/BNL/${props.apiName}/page/${angNo}/print-view`, 'Bhai Nand Lal', '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
                                     <button className='action-btn-main' onClick={isSplitView ? handleCopyTextSplit : handleCopyText}><i class="bi bi-copy"></i></button>
                                 </div>
                             </div>
@@ -907,6 +908,7 @@ const BnlPages = (props) => {
                                                 {isTeekaTranslnBNL ? <div className='mt-4' style={{ fontFamily: englishFont, fontSize: `${englishSize}px`, color: englishColor }}>{item.teeka}</div> : null}
                                                 {isTeekaHindiTranslnBNL ? <div className='mt-4' style={{ fontFamily: englishFont, fontSize: `${englishSize}px`, color: englishColor }}>{item.teekahindi}</div> : null}
                                                 {isAttrib ? <div style={{ fontFamily: attribFont, fontSize: `${attribSize}px`, color: attribColor }}>{item.attributes} </div> : null}
+                                               
                                                 {isSocialShare ?
 
                                                     <div className='socia-share' style={{ marginLeft: '600px' }}>

@@ -572,7 +572,7 @@ console.log("apiName", type);
                                                 />
                                             </label>
                                         </div>
-                                        <button className='action-btn-main' onClick={() => window.open(`/bhai-nand-lal/${type}/verse/${page_no}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
+                                        <button className='action-btn-main' onClick={() => window.open(`/BNL/${type}/verse/${page_no}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
                                         <button className='action-btn-main' onClick={isSplitView ? handleCopyTextSplit : handleCopyText}><i class="bi bi-copy"></i></button>
                                     </div>
                                 </div>

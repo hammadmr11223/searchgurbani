@@ -53,7 +53,7 @@
 // const DGPageByPage = lazy(() => import("../views/DGS/DGPageByPage"));
 // const DgChapterPb = lazy(() => import("../views/DGS/DgChapterIndexPB"));
 // const DgChapterEn = lazy(() => import("../views/DGS/DgChapterIndexEN"));
-// const ISearchGurbani = lazy(() => import("../views/Resources/ISearchGurbani"));
+// const ISearchGurbani = lazy(() => import("../views/Resources/ISearchGurbani"));s
 // const PageLine = lazy(() => import("../views/DGS/PageLine"));
 // const DgShabadLine = lazy(() => import("../views/DGS/DgShabad"));
 // const DgVerse = lazy(() => import("../views/DGS/DgVerse"));
