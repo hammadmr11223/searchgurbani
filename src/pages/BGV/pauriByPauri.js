@@ -677,7 +677,7 @@ const PauriByPauri = (props) => {
                                             />
                                         </label>
                                     </div>
-                                    <button className='action-btn-main' onClick={() => window.open(`/bhai-gurdas-vaaran/vaar/${vaarNo}/pauri/${angNo}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
+                                    <button className='action-btn-main' onClick={() => window.open(`/BGV/vaar/${vaarNo}/pauri/${angNo}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
                                     <button className='action-btn-main' onClick={isSplitView ? handleCopyTextSplit : handleCopyText}><i class="bi bi-copy"></i></button>
                                 </div>
                             </div>

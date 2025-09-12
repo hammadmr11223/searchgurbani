@@ -4,13 +4,13 @@ import React, { useEffect, useState } from 'react';
 // import { useNavigate, useOutletContext } from "react-router";
 // import { Link, useLocation } from "react-router-dom";
 import Axios from 'axios';
-import { API } from "../../config/api";
-import { ApiHelper } from '../../helpers/ApiHelper';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 //import imgs from './assets/img/content/ggs_01.jpg'
-import introbannar from '../../assets/img/intro-bannar.webp';
-import Spinner from '../../components/Spinner';
+import introbannar from '@/assets/img/intro-bannar.webp';
+import Spinner from '@/components/Spinner';
 import {Helmet} from "react-helmet";
-import HelmetWrapper from '../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 
 function DgsIntroduction() {
     const [introData, setIntroData] = useState([]);
@@ -19,7 +19,7 @@ function DgsIntroduction() {
     useEffect(() => {
         getIntro()
     }, [])
-    const getIntro = async () => {
+   /*  const getIntro = async () => {
         await Axios.get('https://backend.searchgurbani.com/api/meta?url=dasam-granth/introduction')
             .then((resData) => {
                 console.log('INTRO', resData.data.data);
@@ -29,8 +29,35 @@ function DgsIntroduction() {
             .catch((err) => {
                 console.log(err);
             })
+    } */
+
+            const getIntro = async () => {
+  try {
+    const res = await Axios.get('https://backend.searchgurbani.com/api/meta?url=dasam-granth/introduction');
+
+    if (res?.data?.data?.html) {
+      // Replace only href="/dasam-granth/... to href="/DGS/...
+      const updatedHtml = res.data.data.html.replace(
+        /href="\/dasam-granth/g,
+        'href="/DGS'
+      );
+
+      // Save updated HTML into state
+      setIntroData({
+        ...res.data.data,
+        html: updatedHtml
+      });
+    } else {
+      setIntroData(res.data.data);
     }
-    
+  } catch (err) {
+    console.error(err);
+    setError(true);
+  }
+};
+
+
+   
     return (
         <div>
             {/* <HelmetWrapper
@@ -76,3 +103,7 @@ function DgsIntroduction() {
 }
 
 export default DgsIntroduction
+
+
+
+ 

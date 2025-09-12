@@ -19,6 +19,14 @@ function DgChapterIndex({ lang }) {
     const [child, setChild] = useState([]);
     const [languageCheck, setLanguageCheck] = useState(false);
 
+      const [currentUrl, setCurrentUrl] = useState("");
+            
+              useEffect(() => {
+                if (typeof window !== "undefined") {
+                  setCurrentUrl(window.location.href);
+                }
+              }, []);
+
     useEffect(() => {
         getChapter(lang);
     }, [])
@@ -64,7 +72,7 @@ function DgChapterIndex({ lang }) {
                 description={`Explore Sri Dasam Granth Sahib Chapter Index : ਸ੍ਰੀ ਦਸਮ ਗ੍ਰੰਥ ਸਾਹਿਬ :- searchgurbani.com`}
                 keywords="Gurbani Kirtan,Amrit Keertan, Gurbani, Shabad Keertan,  Dasam Granth, Guru granth, granth, kabit, Bhai Gurdas, Vaaran, Varan"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             {loader && <Spinner />}
             <section className='inner-actions p-4' >
@@ -106,9 +114,9 @@ function DgChapterIndex({ lang }) {
                                                             // </div>
                                                             //------------------- new next--------------------- 
                                                             <div className='in-act-wrapper mt-2'>
-                                                                <Link href={`/dasam-granth/page/${c.page_id}`} className='det-para'><span>{c.chapter_name}</span></Link>
+                                                                <Link href={`/DGS/page/${c.page_id}`} className='det-para'><span>{c.chapter_name}</span></Link>
                                                                 <div className='actions-mains'>
-                                                                    <Link href={`/dasam-granth/page/${c.page_id}`} className='det-no'><span >{c.page_id}</span></Link>
+                                                                    <Link href={`/DGS/page/${c.page_id}`} className='det-no'><span >{c.page_id}</span></Link>
                                                                 </div>
                                                             </div>
                                                         );
@@ -122,9 +130,9 @@ function DgChapterIndex({ lang }) {
                                                     //     </div>
                                                     //------------------- new next--------------------- 
                                                     <div className='in-act-wrapper mt-2'>
-                                                        <Link href={`/dasam-granth/page/${item.page_id}`} className='det-para'><span>{item.chapter_name}</span></Link>
+                                                        <Link href={`/DGS/page/${item.page_id}`} className='det-para'><span>{item.chapter_name}</span></Link>
                                                         <div className='actions-mains'>
-                                                            <Link href={`/dasam-granth/page/${item.page_id}`} className='det-no'><span >{item.page_id}</span></Link>
+                                                            <Link href={`/DGS/page/${item.page_id}`} className='det-no'><span >{item.page_id}</span></Link>
                                                         </div>
                                                     </div>
                                                 }
