@@ -933,7 +933,7 @@ function Header(props) {
                 <NavDropdown.Item as={Link} className={pathname === '/BNL/tankahnama' ? 'active' : ''} href="/BNL/tankahnama">
                   Tankah Nama
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} className={pathname === '/BNL/search' ? 'active' : ''} href="/BNL/search">
+                <NavDropdown.Item as={Link} className={pathname === '/BNL/search' ? 'active' : ''} href="/BNL/bnlSearch">
                   Search Bhai Nand Lal
                 </NavDropdown.Item>
               </NavDropdown>

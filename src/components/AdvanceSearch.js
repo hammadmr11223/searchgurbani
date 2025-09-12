@@ -509,7 +509,7 @@ function AdvancedSearch(props) {
                 };
 
                 const goToBNL = () => {
-                    const clean = row.shabadlink.replace(/^guru-granth-sahib\//, "");
+                    const clean = row.shabadlink.replace(/^bhai-nand-lal\//, "");
                     navigate.push(`/BNL/${clean}?title=${encodeURIComponent(row.punjabi)}`);
                 };
 

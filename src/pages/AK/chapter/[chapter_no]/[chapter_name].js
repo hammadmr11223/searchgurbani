@@ -5,14 +5,14 @@ import { useNavigate, useOutletContext } from "react-router";
 // import { Link, useLocation } from "react-router-dom";
 import Axios from 'axios';
 // import { API } from "../../config/api";
-import { API } from "../../../../config/api";
+import { API } from "@/config/api";
 // import { ApiHelper } from '../../helpers/ApiHelper';
-import { ApiHelper } from '../../../../helpers/ApiHelper';
+import { ApiHelper } from '@/helpers/ApiHelper';
 // import AkIndex from '../../components/AkIndex';
-import AkIndex from '../../../../components/AkIndex';
-import Spinner from '../../../../components/Spinner';
+import AkIndex from '@/components/AkIndex';
+import Spinner from '@/components/Spinner';
 import {Helmet} from "react-helmet";
-import HelmetWrapper from '../../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 //import imgs from './assets/img/content/ggs_01.jpg'
@@ -85,9 +85,9 @@ function ChapterName() {
                                         <div className='ang-itm padd-indexx'>
                                             <div className="section_line line row1">
                                                 <span className="col_sl_no sec-no">{index + 1}</span>
-                                                <Link  href={`/amrit-keertan/shabad/${item.shabad_id}/${shabadNameWithDashes}`}  className="col_sl_no sec-nos">
+                                                <Link  href={`/AK/shabad/${item.shabad_id}/${shabadNameWithDashes}`}  className="col_sl_no sec-nos">
                                                     <span >{item.shabad_name}</span></Link>
-                                                    <Link  href={`/amrit-keertan/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_section_no sec-no page-no"> 
+                                                    <Link  href={`/AK/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_section_no sec-no page-no"> 
                                                 <span>{item.pageno}</span></Link>
                                             </div>
                                         </div>

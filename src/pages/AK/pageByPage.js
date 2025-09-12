@@ -5,29 +5,29 @@ import React, { useEffect, useState, useRef } from 'react';
 //import imgs from './assets/img/content/ggs_01.jpg'
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
-import { API } from "../../config/api";
-import { ApiHelper } from '../../helpers/ApiHelper';
-import Spinner from '../../components/Spinner';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
+import Spinner from '@/components/Spinner';
 import Form from 'react-bootstrap/Form';
 import ProgressBar from 'react-bootstrap/ProgressBar';
 // import athumb from '../assets/img/audio-thumb.svg';
-import athumb from '../../assets/img/audio-thumb.svg';
-import awave from '../../assets/img/wave.svg';
+import athumb from '@/assets/img/audio-thumb.svg';
+import awave from '@/assets/img/wave.svg';
 import Switch from 'react-switch';
-import facebook from '../../assets/img/facebook.svg';
-import twitter from '../../assets/img/twitter.svg';
-import youtube from '../../assets/img/youtube.svg';
-import telegram from '../../assets/img/telegram.svg';
-import whatsapp from '../../assets/img/whatsapp.svg';
-import mail from '../../assets/img/mail.svg';
-import FontChange from '../../components/FontChange';
-import initialFormState from '../../components/defalutPref';
-import MouseOverDic from '../../components/MouseOverDic';
-import { formatTextForCopy } from '../../components/textFormatter';
+import facebook from '@/assets/img/facebook.svg';
+import twitter from '@/assets/img/twitter.svg';
+import youtube from '@/assets/img/youtube.svg';
+import telegram from '@/assets/img/telegram.svg';
+import whatsapp from '@/assets/img/whatsapp.svg';
+import mail from '@/assets/img/mail.svg';
+import FontChange from '@/components/FontChange';
+import initialFormState from '@/components/defalutPref';
+import MouseOverDic from '@/components/MouseOverDic';
+import { formatTextForCopy } from '@/components/textFormatter';
 import { MultiSelect } from "react-multi-select-component";
 import { Helmet } from "react-helmet";
-import HelmetWrapper from '../../components/CommonHelmet';
-import { usePage } from '../../components/PageContext';
+import HelmetWrapper from '@/components/CommonHelmet';
+import { usePage } from '@/components/PageContext';
 import { useRouter } from 'next/router';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
@@ -517,7 +517,7 @@ const PageByPage = (props) => {
                                             />
                                         </label>
                                     </div>
-                                    <button className='action-btn-main' onClick={() => window.open(`/amrit-keertan/page/${angNo}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
+                                    <button className='action-btn-main' onClick={() => window.open(`/AK/page/${angNo}/print-view`, '_blank', 'height=700,width=700')}><i class="bi bi-printer"></i></button>
                                     <button className='action-btn-main' onClick={isSplitView ? handleCopyTextSplit : handleCopyText}><i class="bi bi-copy"></i></button>
                                 </div>
                             </div>
@@ -730,13 +730,13 @@ const PageByPage = (props) => {
                                                     <>
                                                         <div style={{ fontFamily: attribFont, fontSize: `${attribSize}px`, color: attribColor }}>{item.lattrib} </div>
                                                         {/* {isSocialShare ? null : <div style={{ fontSize: `${attribSize}px`, color: attribColor, cursor: 'pointer' }} onClick={(e) => { e.preventDefault(); navigate(`/amrit-keertan/shabad/${item.shabdID}/${shabadNameWithDashes}/line/${item.shabdlineID}`) }}> Shabad: {item.shabad_name} </div>} */}
-                                                        {isSocialShare ? null : <div style={{ fontSize: `${attribSize}px`, color: attribColor, cursor: 'pointer' }} onClick={(e) => { e.preventDefault(); navigate.push(`/amrit-keertan/shabad/${item.shabdID}/${shabadNameWithDashes}/line/${item.shabdlineID}`) }}> Shabad: {item.shabad_name} </div>}
+                                                        {isSocialShare ? null : <div style={{ fontSize: `${attribSize}px`, color: attribColor, cursor: 'pointer' }} onClick={(e) => { e.preventDefault(); navigate.push(`/AK/shabad/${item.shabdID}/${shabadNameWithDashes}/line/${item.shabdlineID}`) }}> Shabad: {item.shabad_name} </div>}
                                                         {/* <div style={{ fontSize: `${attribSize}px`, color: attribColor }} >{item.raag + " " + item.author}</div> */}
                                                     </> : null}
                                                 {isSocialShare ?
                                                     <div className='socia-share' style={{ marginLeft: '600px' }}>
                                                         <ul>
-                                                            <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate('/amrit-keertan/shabad/' + `${item.shabdID}` + '/line/' + `${item.shabdlineID}`) }}>Shabad View</button></li>
+                                                            <li><button className='ang-btn' onClick={(e) => { e.preventDefault(); navigate.push('/AK/shabad/' + `${item.shabdID}` + '/line/' + `${item.shabdlineID}`) }}>Shabad View</button></li>
                                                         </ul>
                                                         <ul>
                                                             <li>

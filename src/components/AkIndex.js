@@ -5,8 +5,8 @@ import React, { useEffect, useState } from 'react';
 // import { Link, useLocation, useParams } from "react-router-dom";
 import Link from "next/link";
 import Axios from 'axios';
-import { API } from "../config/api";
-import { ApiHelper } from '../helpers/ApiHelper';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 import Spinner from './Spinner';
 import { Helmet } from "react-helmet";
 import HelmetWrapper from './CommonHelmet';
@@ -15,6 +15,15 @@ function AkIndex(props) {
     const [loader, setLoader] = useState(false);
     const [indexArr, setIndexArr] = useState([]);
     const [charArr, setCharArr] = useState([]);
+
+    const [currentUrl, setCurrentUrl] = useState("");
+        
+          useEffect(() => {
+            if (typeof window !== "undefined") {
+              setCurrentUrl(window.location.href);
+            }
+          }, []);
+
     useEffect(() => {
         if (props.language) {
             console.log('language', props.language)
@@ -62,7 +71,7 @@ function AkIndex(props) {
                     } at searchgurbani.com`}
                 keywords="Gurbani Kirtan,amrit Keertan, Gurbani, Shabad Keertan,  Dasam Granth, Guru Granth, Granth, Kabit, Bhai Gurdas, Vaaran, Varan"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             {loader && <Spinner />}
             <section className='inner-actions p-4' >
@@ -104,7 +113,7 @@ function AkIndex(props) {
                             <div className='ang-wrapper '>
                                 {indexArr.map((item, index) => {
                                     const shabadNameWithDashes = item.shabad_name.replace(/ /g, '-');
-                                    const url = `/amrit-keertan/shabad/${item.shabad_id}/${shabadNameWithDashes}`;
+                                    const url = `/AK/${item.shabad_id}/${shabadNameWithDashes}`;
                                     return (
                                         //------------ old react ---------------
 
@@ -121,9 +130,9 @@ function AkIndex(props) {
                                         <div className='ang-itm padd-indexx' >
                                             <div className="section_line line row1">
                                                 <span className="col_sl_no sec-no">{index + 1}</span>
-                                                <Link href={`/amrit-keertan/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_sl_no sec-nos">
+                                                <Link href={`/AK/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_sl_no sec-nos">
                                                     <span >{props.language === 'A' ? item.shabad_name : props.language === 'क' ? item.shabad_hindi : item.shabad_punjabi}</span></Link>
-                                                <Link href={`/amrit-keertan/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_section_no sec-no page-no">
+                                                <Link href={`/AK/shabad/${item.shabad_id}/${shabadNameWithDashes}`} className="col_section_no sec-no page-no">
                                                     <span >{item.pageno}</span></Link>
                                             </div>
                                         </div>

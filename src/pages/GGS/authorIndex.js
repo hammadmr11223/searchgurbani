@@ -69,7 +69,7 @@ function AuthorIndex() {
                                     <div className='ang-itm padd-indexx' >
                                         <div className="section_line line row1">
                                             <span className="col_sl_no sec-no">{index+1}</span>
-                                            <Link href={`/guru-granth-sahib/index/author/${item.slug}`}  className="col_sl_no sec-nos"><span >{item.author}</span></Link>
+                                            <Link href={`/GGS/index/author/${item.slug}`}  className="col_sl_no sec-nos"><span >{item.author}</span></Link>
                                         </div>
                                     </div>
                                 ))}

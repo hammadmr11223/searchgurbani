@@ -5,7 +5,7 @@ import React, { useEffect, useState, useRef } from 'react';
 //import imgs from './assets/img/content/ggs_01.jpg'
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
-import AngByAng from './angByAng';
+import AngByAng from '../../../angByAng';
 import { useParams } from 'next/navigation';
 
 

@@ -3,13 +3,13 @@
 // import '../../assets/css/style.css';
 import React, { useEffect, useState } from 'react';
 // import { Link } from "react-router-dom";
-import { API } from "../../config/api";
-import { ApiHelper } from '../../helpers/ApiHelper';
-import Spinner from '../../components/Spinner';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
+import Spinner from '@/components/Spinner';
 import Switch from 'react-switch';
 import Accordion from 'react-bootstrap/Accordion';
 import {Helmet} from "react-helmet";
-import HelmetWrapper from '../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 import Link from 'next/link';
 
 function SggsShabadIndex() {
@@ -121,7 +121,7 @@ function SggsShabadIndex() {
                                                     <details onClick={() => handleToggle(item)}>
                                                         <summary >
                                                             <Link
-                                                                href={`/guru-granth-sahib/ang/${item.pageID}/line/${item.lineID}`}
+                                                                href={`/GGS/ang/${item.pageID}/line/${item.lineID}`}
                                                                 className='det-paras'
                                                             >
                                                                 <div className=' align-div'>
@@ -143,7 +143,7 @@ function SggsShabadIndex() {
                                                                     <ul key={subIndex}>
                                                                     <li>
                                                                         <Link
-                                                                            href={`/guru-granth-sahib/shabad/${subItem.shabadID}/${shabadNameWithDashes}`}
+                                                                            href={`/GGS/shabad/${subItem.shabadID}/${shabadNameWithDashes}`}
                                                                             className='sub-det-para'
                                                                         >
                                                                             {languageCheck ? subItem.shabadP : subItem.shabadE}
@@ -193,7 +193,7 @@ function SggsShabadIndex() {
                                                                     </Link>
                                                                 </div> */}
                                                                 <Link
-                                                                    href={`/guru-granth-sahib/ang/${c.pageID}/line/${c.lineID}`}
+                                                                    href={`/GGS/ang/${c.pageID}/line/${c.lineID}`}
                                                                     className='det-paras'
                                                                 >
                                                                     <div className=' align-div'>
@@ -229,7 +229,7 @@ function SggsShabadIndex() {
                                                                                 </Link>
                                                                             </div> */}
                                                                             <Link
-                                                                                href={`/guru-granth-sahib/shabad/${subItem.shabadID}/${shabadNameWithDashes}`}
+                                                                                href={`/GGS/shabad/${subItem.shabadID}/${shabadNameWithDashes}`}
                                                                                 className='sub-det-para'
                                                                             >
                                                                                 {languageCheck ? subItem.shabadP : subItem.shabadE}
