@@ -1,21 +1,23 @@
 //Gurbani search//
 import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/style.css';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/style.css';
 import Axios from 'axios';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 import Form from 'react-bootstrap/Form';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Table from 'react-bootstrap/Table';
-import VirtualKeyboard from '../../../components/VirtualKeyboard';
-import charMap from '../../../components/GurumukhiAscii';
-import searchbannar from '../../../assets/img/search-bannar.webp';
+import VirtualKeyboard from '@/components/VirtualKeyboard';
+import charMap from '@/components/GurumukhiAscii';
+import searchbannar from '@/assets/img/search-bannar.webp';
 import { Helmet } from 'react-helmet';
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
+import { useRouter } from 'next/navigation';
+
 
 const transliterateToGurumukhi = (input) => {
     return input
@@ -24,7 +26,8 @@ const transliterateToGurumukhi = (input) => {
         .join('');
 };
 function SGGKSearch(props) {
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
+ const router = useRouter()
     const [loader, setLoader] = useState(false);
     const [displayedInput, setDisplayedInput] = useState('');
     const [isKeyboard, setIsKeyBoard] = useState(true);
@@ -32,9 +35,15 @@ function SGGKSearch(props) {
     const [englishInput, setEnglishInput] = useState('');
     const [input, setInput] = useState('');
     const [transliterated, setTransliterated] = useState('');
+      const [currentUrl, setCurrentUrl] = useState("");
     const inputRef = useRef(null);
     const alphas = ['ੳ', 'ਅ', 'ੲ', 'ਸ', 'ਹ', 'ਕ', 'ਖ', 'ਗ', 'ਘ', 'ਙ', 'ਚ', 'ਛ', 'ਜ', 'ਝ', 'ਞ', 'ਟ', 'ਠ', 'ਡ', 'ਢ', 'ਣ', 'ਤ', 'ਥ', 'ਦ', 'ਧ', 'ਨ', 'ਪ', 'ਫ', 'ਬ', 'ਭ', 'ਮ', 'ਯ', 'ਰ', 'ਲ', 'ਵ', 'ੜ'];
 
+       useEffect(() => {
+            if (typeof window !== "undefined") {
+              setCurrentUrl(window.location.href);
+            }
+          }, []);
     const handleKeyDown = (event) => {
         const char = event.key;
         if (charMap[char]) {
@@ -80,7 +89,8 @@ function SGGKSearch(props) {
             })
     }
     const handleAlphaClick = (alpha) => {
-        navigate('/guru-granth-kosh/view', { state: { Word: alpha } })
+       // navigate('/guru-granth-kosh/view', { state: { Word: alpha } })
+          router.push(`/Resources/SGGK/SGGKView?word=${encodeURIComponent(alpha)}`);
     };
     const handleItemClick = (item) => {
         setInput(item.word);  // Set the selected word to input field
@@ -94,7 +104,7 @@ function SGGKSearch(props) {
                 description={`Sri Guru Granth Kosh by Dr Gurcharan Singh is a dictionary of Sikh Scriptures and books on Sikh Religion.`}
                 keywords="Sri Guru ,Granth ,Kosh"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             {/* <section className='section-1'>
                 <div className=" justify-content-md-center align-items-center">
@@ -112,7 +122,7 @@ function SGGKSearch(props) {
                             <div class="px-1 py-1 align-middle mt-5 bgv-intro">
                         <ul className='letters' >
                             {alphas.map((alpha) => (
-                                <li onClick={() => handleAlphaClick(alpha)} ><Link><b>{alpha}</b></Link></li>
+                                <li onClick={() => handleAlphaClick(alpha)} ><a><b>{alpha}</b></a></li>
                             ))}
 
                         </ul>
@@ -139,7 +149,17 @@ function SGGKSearch(props) {
                                     ))}
                                 </ul>
                             ) : null}
-                            <div class="input-group-append"><button class="btn btn-outline-secondary search-divz" type="button" onClick={() => input !== "" ? navigate('/guru-granth-kosh/view', { state: { Word: input } }) : null}><i class="bi bi-search"></i></button></div>
+                           {/*  <div class="input-group-append"><button class="btn btn-outline-secondary search-divz" type="button" onClick={() => input !== "" ? navigate('/guru-granth-kosh/view', { state: { Word: input } }) : null}><i class="bi bi-search"></i></button></div> */}
+
+                            <div className="input-group-append">
+      <button
+        className="btn btn-outline-secondary search-divz"
+        type="button"
+        onClick={() => input !== '' ? router.push(`/Resources/SGGK/SGGKView?word=${encodeURIComponent(input)}`) : null}
+      >
+        <i className="bi bi-search"></i>
+      </button>
+    </div>
                             </div>
 
                     </div>

@@ -1,21 +1,21 @@
 //Gurbani search//
-import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/style.css';
-import Axios from 'axios';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
+//import React, { useEffect, useState, useRef } from 'react';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/style.css';
+/* import Axios from 'axios';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 import Form from 'react-bootstrap/Form';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Table from 'react-bootstrap/Table';
-import VirtualKeyboard from '../../../components/VirtualKeyboard';
-import charMap from '../../../components/GurumukhiAscii';
+import VirtualKeyboard from '@/components/VirtualKeyboard';
+import charMap from '@/components/GurumukhiAscii';
 import { Color } from 'react-input-color';
 import { Helmet } from 'react-helmet';
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 
 const transliterateToGurumukhi = (input) => {
     return input
@@ -141,4 +141,117 @@ function MahankoshView() {
     )
 }
 
-export default MahankoshView
+export default MahankoshView */
+
+
+'use client';
+import { useEffect, useState, useRef } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import Axios from 'axios';
+import { API } from '@/config/api';
+import Form from 'react-bootstrap/Form';
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
+import Table from 'react-bootstrap/Table';
+import VirtualKeyboard from '@/components/VirtualKeyboard';
+import charMap from '@/components/GurumukhiAscii';
+import { Color } from 'react-input-color';
+import Head from 'next/head';
+
+const transliterateToGurumukhi = (input) =>
+  input.split('').map((char) => charMap[char] || char).join('');
+
+export default function MahanKoshView() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const queryWord = searchParams.get('word') || '';
+
+  const [loader, setLoader] = useState(false);
+  const [alphas] = useState(['ੳ','ਅ','ੲ','ਸ','ਹ','ਕ','ਖ','ਗ','ਘ','ਙ','ਚ','ਛ','ਜ','ਝ','ਞ','ਟ','ਠ','ਡ','ਢ','ਣ','ਤ','ਥ','ਦ','ਧ','ਨ','ਪ','ਫ','ਬ','ਭ','ਮ','ਯ','ਰ','ਲ','ਵ','ੜ']);
+  const [word, setWord] = useState(queryWord);
+  const [pageNo, setPageNo] = useState(0);
+  const [searchData, setSearchData] = useState([]);
+  const [pageData, setPageData] = useState({});
+
+  const getSearchResult = async (word, page) => {
+    setLoader(true);
+    try {
+      const res = await Axios.get(`${API.getResourceResult}?keyword=${word}&alpha=alpha&page=${page}`);
+      setSearchData(res.data.lines);
+      setPageData(res.data.search_results_info);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoader(false);
+    }
+  };
+
+  useEffect(() => {
+    if (word) getSearchResult(word, pageNo);
+  }, [word, pageNo]);
+
+  const handleAlphaClick = (alpha) => {
+    setWord(alpha);
+    setPageNo(0);
+
+  };
+
+  return (
+    <>
+      <Head>
+        <title>Gur Shabad Ratanakar Mahankosh Index: {word} - searchgurbani.com</title>
+        <meta name="description" content="A comprehensive web site on research and exploration..." />
+        <meta name="keywords" content="Hukum, Hukumnama, Darbar sahib, ..." />
+        <meta property="og:image" content="https://www.searchgurbani.com/assets/img/sg-ggs1.png" />
+        <meta property="og:url" content={typeof window !== 'undefined' ? window.location.href : ''} />
+      </Head>
+      <section className="browse_by_letter p-5">
+        <div className="container">
+          <h2 className="text-dark mb-4">Gur Shabad Ratanakar Mahankosh</h2>
+          <ul className="letters">
+            {alphas.map((alpha) => (
+              <li key={alpha} onClick={() => handleAlphaClick(alpha)}>
+                <Link href={`#`}><b>{alpha}</b></Link>
+              </li>
+            ))}
+          </ul>
+          <h6 className="text-dark text-center">Browse by letter</h6>
+          <h6 className="text-dark text-center">
+            Here are the results for the letter {word}
+          </h6>
+          <div className="in-act-wrapper">
+            <h6 className="text-dark">
+              Showing words to {pageData.showing_to} of {pageData.total_results}
+            </h6>
+            <div className="actions-mains">
+              {searchData.length > 1 && (
+                <>
+                  {pageNo > 0 && <button className="ang-btn" onClick={() => setPageNo(pageNo - 1)}>Previous</button>}
+                  {pageData.showing_to !== pageData.total_results && <button className="ang-btn" onClick={() => setPageNo(pageNo + 1)}>Next</button>}
+                </>
+              )}
+              <button className="ang-btn" onClick={() => router.push('/Resources/GSRM/Mahankosh')}>Search Page</button>
+            </div>
+          </div>
+          <div className="ang-display">
+            <div className="ang-wrapper">
+              {searchData.map((item, idx) => (
+                <div className="ang-itm" key={idx}>
+                  <Link href={`/GGS/search-results?word=${encodeURIComponent(item.word)}`}>
+                   
+                      <span className="sg-name" style={{color: '#dd761c'}}><b>{item.word}</b></span>
+                   
+                  </Link>
+                  {' '}– <span>{item.roman}</span> – <span><b>{item.hindi}</b></span>
+                  <div className="lang-5">{item.description}</div>
+                  <div className="lang-6" style={{ color: '#cd4e06' }}>{item.roman_desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

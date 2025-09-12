@@ -1981,6 +1981,7 @@ button.install.mb-5 {
 
 a.dwnld-btn i {
     margin-right: 7px;
+ /*    color: #0d6efd */
 }
 img.dw-logos.me-2 {
     width: 35px;
@@ -1992,6 +1993,8 @@ thead tr th {
 a.dwnld-btn {
     display: flex;
     align-items: center;
+    color: #0d6efd
+
 }
 td {
     vertical-align: middle;

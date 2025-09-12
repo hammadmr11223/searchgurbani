@@ -1,32 +1,38 @@
 //Gurbani search//
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../assets/css/dashboard.css';
-import '../../assets/css/style.css';
-import '../../assets/css/intro.css';
-import inerlogo from '../../assets/img/iner-logo-mid.svg';
-import windows from '../../assets/icons/windows.svg';
-import mac from '../../assets/icons/mac.svg';
-import ubuntu from '../../assets/icons/ubuntu.svg';
-import javaicon from '../../assets/icons/jv.svg';
-import pdf from '../../assets/icons/pdf.svg';
-import appstore from '../../assets/icons/appstore.svg';
-import plastore from '../../assets/icons/platstore.svg';
-import poster from '../../assets/img/isg-poster-sm.jpg';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../assets/css/dashboard.css';
+// import '../../assets/css/style.css';
+// import '../../assets/css/intro.css';
+import inerlogo from '@/assets/img/iner-logo-mid.svg';
+import windows from '@/assets/icons/windows.svg';
+import mac from '@/assets/icons/mac.svg';
+import ubuntu from '@/assets/icons/ubuntu.svg';
+import javaicon from '@/assets/icons/jv.svg';
+import pdf from '@/assets/icons/pdf.svg';
+import appstore from '@/assets/icons/appstore.svg';
+import plastore from '@/assets/icons/platstore.svg';
+import poster from '@/assets/img/isg-poster-sm.jpg';
 import Modal from 'react-bootstrap/Modal';
 import {Helmet} from "react-helmet";
-import HelmetWrapper from '../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 import Image from 'next/image';
 
 function ISearchGurbani() {
     const [share, setShare] = useState(false);
+     const [currentUrl, setCurrentUrl] = useState("");
   const handleShareClose = () => setShare(false);
   const handleShare = () => setShare(true);
   const handleShareModal = (platform) => {
     handleShareClose();
 
   };
+   useEffect(() => {
+      if (typeof window !== "undefined") {
+        setCurrentUrl(window.location.href);
+      }
+    }, []);
    
     return (
         <div>
@@ -35,15 +41,15 @@ function ISearchGurbani() {
                 description={`Download iSearchGurbani: A cross Platform software for exploring sikh scriptures and displaying Gurbani text on projectors . Available for PC, Mac, Linux , Android smartphones and tablets and IPhone and Ipad`}
                 keywords="Mobile Version, Gurbani, Shabad Keertan,  Dasam Granth, Guru Granth, Granth, Bhai Gurdas, Vaaran, Varan, Mahankosh, Kosh, Hukumnama, Baanis, Japji, Jaap, Sukhmani, Ardaas"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             <section className='section-1 intro-bg'>
             <div className="container">
                 <div className="second-container intro-bkg">
                     <div className="row ">
-                        <div class="col-lg-12">
+                        <div className="col-lg-12">
                         <div className='container align-items-center d-flex justify-content-center advance-search intro-border mt-5'>
-                            <div class="px-1 py-1 align-middle mt-5 bgv-intro">
+                            <div className="px-1 py-1 align-middle mt-5 bgv-intro">
              
                 
                  
@@ -63,7 +69,7 @@ function ISearchGurbani() {
                         </div>
                         <div className='col-lg-3 d-flex justify-content-end'>
                             <div className='app-thumb'>
-                            <Image src={inerlogo} class="img-fluid web-dw-logo" alt="Responsive image" />
+                            <Image src={inerlogo} className="img-fluid web-dw-logo" alt="Responsive image" />
                             </div>
                         </div>
                         <div className='col-lg-12'>
@@ -92,7 +98,7 @@ function ISearchGurbani() {
                              </ul>
                         </div>
                         <div className='col-lg-8'>
-                        <table class="table table-responsive">
+                        <table className="table table-responsive">
                             <thead>
                                 <tr>
                                 <th colSpan={2} scope="col">Download iSearchGurbani 4.0</th>
@@ -100,45 +106,87 @@ function ISearchGurbani() {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><Image src={windows} class="dw-logos me-2" alt="Responsive image" />Windows (48 MB)</td>
-                                    <td> <Link to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.exe" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td><div className="d-flex align-items-center">
+      <Image src={windows} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>Windows (48 MB)</span>
+    </div></td>
+                                    <td> <a href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.exe" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={mac} class="dw-logos me-2" alt="Responsive image" />Apple Mac OSX  (48 MB)</td>
-                                    <td> <Link to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.dmg" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                    <div className="d-flex align-items-center">
+      <Image src={mac} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>Apple Mac OSX  (48 MB)</span>
+    </div>
+                                    
+                                    </td>
+                                    
+                                    <td> <a href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.dmg" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={ubuntu} class="dw-logos me-2" alt="Responsive image" />Ubuntu / Unix  (48 MB)</td>
-                                    <td> <Link to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.sh" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                     <div className="d-flex align-items-center">
+      <Image src={ubuntu} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>Ubuntu / Unix  (48 MB)</span>
+    </div>
+                                    
+                                    
+                                    </td>
+                                    <td> <a href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.sh" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={javaicon} class="dw-logos me-2" alt="Responsive image" />Download JRE here</td>
-                                    <td> <Link to="https://www.backend.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                    
+                                           <div className="d-flex align-items-center">
+      <Image src={javaicon} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>Download JRE here</span>
+    </div>
+                                    
+                                    </td>
+                                    <td> <a href="https://www.backend.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={pdf} class="dw-logos me-2" alt="Responsive image" />iSearchGurbani Install Guide  (1 MB)</td>
-                                    <td> <Link to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4-install.pdf" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                     <div className="d-flex align-items-center">
+      <Image src={pdf} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>iSearchGurbani Install Guide  (1 MB)</span>
+    </div>
+                                    
+                                    </td>
+                                    <td> <a href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4-install.pdf" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={appstore} class="dw-logos me-2" alt="Responsive image" />iSearchGurbani for Iphone & Ipad</td>
-                                    <td> <Link to="https://apps.apple.com/in/app/isearchgurbani/id6744822993" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                    
+                                       <div className="d-flex align-items-center">
+      <Image src={appstore} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>iSearchGurbani for Iphone & Ipad</span>
+    </div>
+    </td>
+                                    <td> <a href="https://apps.apple.com/in/app/isearchgurbani/id6744822993" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                                 <tr>
-                                    <td><Image src={plastore} class="dw-logos me-2" alt="Responsive image" />iSearchGurbani for Android Phones and Tablets</td>
-                                    <td> <Link to="https://play.google.com/store/apps/details?id=com.isearch.gurbani" target="_blank" className='dwnld-btn'><i class="bi bi-download"></i>Download</Link> </td>
+                                    <td>
+                                                        <div className="d-flex align-items-center">
+      <Image src={plastore} width={35} height={35} className="dw-logos me-2" alt="Windows" />
+      <span>iSearchGurbani for Android Phones and Tablets</span>
+    </div>
+                                    
+                                    </td>
+                                    <td> <a href="https://play.google.com/store/apps/details?id=com.isearch.gurbani" target="_blank" className='dwnld-btn'><i className="bi bi-download"></i>Download</a> </td>
                                 </tr>
                             </tbody>
                             </table>
                         </div>
                         <div className='col-lg-4 mb-3'>
-                        <Image src={poster} class="poster" alt="Responsive image" />
+                        <Image src={poster} className="poster" alt="Responsive image" />
                         </div>
                         <div className='col-lg-12'>
                         <h4 className='p_s_head text-dark mb-2' >iSG Requirements</h4> 
                              <ul>
                                 <li>iSearchGurbani is cross platform software, can be installed on Windows/ MAC OSx/ Linux</li>
                                 <li>Java Run Enviornment</li>
-                                <li>Recommended Version 6 Update 5 or higher: <Link to="https://www.data.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank"><b>Download JRE here</b></Link></li>
+                                <li>Recommended Version 6 Update 5 or higher: <a href="https://www.data.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank"><b>Download JRE here</b></a></li>
                                 <li>RAM : atleast 128 MB</li>
                                 <li>Disk Space: 100MB</li>
                              </ul>
@@ -158,38 +206,38 @@ function ISearchGurbani() {
           <div className='socia-share'>
             <ul>
               <li>
-                <a className='soc-icon' to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.exe" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={windows} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.exe" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={windows} className="img-fluid donate" alt="Responsive image"  />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.dmg" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={mac} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.dmg" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={mac} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.sh" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={ubuntu} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4.sh" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={ubuntu} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://www.backend.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={javaicon} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://www.backend.searchgurbani.com/downloads/isg4/jre/JavaSetup8u211.exe" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={javaicon} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4-install.pdf" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={pdf} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://www.backend.searchgurbani.com/downloads/isg4/media/isearchgurbaniv4-install.pdf" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={pdf} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://apps.apple.com/in/app/isearchgurbani/id6744822993" target="_blank" onClick={() => handleShareClose()}>
-                  <Image src={appstore} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://apps.apple.com/in/app/isearchgurbani/id6744822993" target="_blank" onClick={() => handleShareClose()}>
+                  <Image src={appstore} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
               <li>
-                <a className='soc-icon' to="https://play.google.com/store/apps/details?id=com.isearch.gurbani" target="_blank" onClick={() => handleShareModal()}>
-                  <Image src={plastore} class="img-fluid donate" alt="Responsive image" />
+                <a className='soc-icon' href="https://play.google.com/store/apps/details?id=com.isearch.gurbani" target="_blank" onClick={() => handleShareModal()}>
+                  <Image src={plastore} className="img-fluid donate" alt="Responsive image" />
                 </a>
               </li>
             </ul>

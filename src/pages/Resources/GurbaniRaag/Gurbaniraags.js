@@ -348,9 +348,9 @@ function GurbaniRaags() {
                 <div className='container mb-5'>
                 <div className='raga-links'>
                     <Link to='/raags/raags_time'>Timing of Gurbani Raags</Link>
-                    <Link to='/taal'>Taals in Gurbani Sangeet</Link>
+                    <Link to='/raags/taal'>Taals in Gurbani Sangeet</Link>
                     <Link to='/raags/glossary'>Glossary of Indian Musical Terms</Link>
-                    <Link to='/saaj'>Musical Instruments</Link>
+                    <Link to='/raags/saaj'>Musical Instruments</Link>
                 </div>
                 </div>
                 </div></div></div></div></div></div>

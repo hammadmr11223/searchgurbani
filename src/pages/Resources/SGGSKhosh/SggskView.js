@@ -1,21 +1,23 @@
 //Gurbani search//
 import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/style.css';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/style.css';
 import Axios from 'axios';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 import Form from 'react-bootstrap/Form';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Table from 'react-bootstrap/Table';
-import VirtualKeyboard from '../../../components/VirtualKeyboard';
-import charMap from '../../../components/GurumukhiAscii';
+import VirtualKeyboard from '@/components/VirtualKeyboard';
+import charMap from '@/components/GurumukhiAscii';
 import { Color } from 'react-input-color';
 import { Helmet } from 'react-helmet';
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 
 const transliterateToGurumukhi = (input) => {
     return input
@@ -25,9 +27,14 @@ const transliterateToGurumukhi = (input) => {
 };
 
 function SggskView() {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const data = location.state || {};
+    // const navigate = useNavigate();
+    // const location = useLocation();
+    // const data = location.state || {};
+ const router = useRouter();
+      const searchParams = useSearchParams();
+      const queryWord = searchParams.get('word') || '';
+
+
     const [loader, setLoader] = useState(false);
     const [displayedInput, setDisplayedInput] = useState('');
     const [isKeyboard, setIsKeyBoard] = useState(true);
@@ -35,18 +42,26 @@ function SggskView() {
     const [pageData, setpageData] = useState([]);
     const [englishInput, setEnglishInput] = useState('');
     const [input, setInput] = useState('');
-    const [word, setWord] = useState('');
+    const [word, setWord] = useState(queryWord);
     const [pageNo, setPageNo] = useState(0);
     const [transliterated, setTransliterated] = useState('');
     const inputRef = useRef(null);
     const alphas = ['ੳ', 'ਅ', 'ੲ', 'ਸ', 'ਹ', 'ਕ', 'ਖ', 'ਗ', 'ਘ', 'ਙ', 'ਚ', 'ਛ', 'ਜ', 'ਝ', 'ਞ', 'ਟ', 'ਠ', 'ਡ', 'ਢ', 'ਣ', 'ਤ', 'ਥ', 'ਦ', 'ਧ', 'ਨ', 'ਪ', 'ਫ', 'ਬ', 'ਭ', 'ਮ', 'ਯ', 'ਰ', 'ਲ', 'ਵ', 'ੜ'];
+ const [currentUrl, setCurrentUrl] = useState("");
 
     useEffect(() => {
-        if(data.Word){
-            setWord(data.Word);
-            getSearchResult(data.Word,pageNo)
+        if(queryWord){
+           // setWord(data.Word);
+            getSearchResult(queryWord,pageNo)
         }       
     }, [])
+
+    useEffect(() => {
+                    if (typeof window !== "undefined") {
+                      setCurrentUrl(window.location.href);
+                    }
+                  }, []);
+
     const getSearchResult = async (word, page) => {
         setLoader(true)
         await Axios.get(API.getSggskResult + '?keyword=' + word + '&alpha=alpha&page=' + page)
@@ -92,7 +107,7 @@ function SggskView() {
                 description={`A comprehensive web site on research and  exploration of Sri Guru Granth Sahib, Amrit Keertan Gutka, Bhai Gurdas Vaaran, Kabit Bhai Gurdaas ,Sri Dasam Granth Sahib, exegesis , Gurbani, Gurbanee vichaar`}
                 keywords="Hukum, Hukumnama, Darbar sahib, Harmandir sahib, Amritsar"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             <section className='browse_by_letter p-5'>
                 <div className='container'>
@@ -102,7 +117,7 @@ function SggskView() {
                         </div>
                         <ul className='letters' >
                             {alphas.map((alpha) => (
-                                <li onClick={() => handleAlphaClick(alpha)}><Link><b>{alpha}</b></Link></li>
+                                <li onClick={() => handleAlphaClick(alpha)}><a><b>{alpha}</b></a></li>
                             ))}
 
                         </ul>
@@ -117,7 +132,7 @@ function SggskView() {
                                 <button className='ang-btn' onClick={() => handlePreviousClick(pageNo)}>Previous</button> }
                                { pageData.showing_to !== pageData.total_results && <button className='ang-btn' onClick={() => handleNextClick(pageNo)}>Next</button>  }
                                 </> )}
-                                <button className='ang-btn' onClick={() => navigate('/sggs-kosh')}>Search Page</button>
+                                <button className='ang-btn' onClick={() => router.push('/Resources/SGGSKhosh/Sggsk')}>Search Page</button>
                             </div>
                         </div>
 
@@ -128,7 +143,7 @@ function SggskView() {
                                 {searchData.map((item, index) => {
                                     return (
                                         <div className='ang-itm'>
-                                             <Link to="/guru-granth-sahib/search-results" state={{ Word: item.word }}>
+                                            <Link  href={`/GGS/search-results?word=${encodeURIComponent(item.word)}`}>
                                              <span className='sg-name' style={{color :'#dd761c'}}><b>{item.word}</b></span></Link> - <span> {item.roman}</span> - <span><b>{item.hindi}</b></span>
                                             <div className='lang-5'>{item.gurmukhi}</div>
                                             <div className='lang-5'>{item.english}</div>

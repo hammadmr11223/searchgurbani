@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/sgg-index.css';
-import '../../../assets/css/style.css';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/sgg-index.css';
+// import '../../../assets/css/style.css';
 import Axios from 'axios';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
-import Spinner from '../../../components/Spinner';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
+import Spinner from '@/components/Spinner';
 import Switch from 'react-switch';
-import '../../../assets/css/hukumindex.css';
+// import '../../../assets/css/hukumindex.css';
 import {Helmet} from "react-helmet";
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
+import Link from 'next/link';
 
 function HukumIndex() {
     const [loader, setLoader] = useState(false);
@@ -20,7 +21,8 @@ function HukumIndex() {
     const [languageCheck, setLanguageCheck] = useState(false);
     const [chapters, setChapters] = useState([]);
   const [parentChapters, setParentChapters] = useState([]);
-    
+     const [currentUrl, setCurrentUrl] = useState("");
+
     useEffect(() => {
         getChapter();
     }, [])
@@ -39,6 +41,14 @@ function HukumIndex() {
                 console.log(err, 'err');
             });
     }
+     
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setCurrentUrl(window.location.href);
+    }
+  }, []);
+
     useEffect(() => {
         if (chapters.length > 0) {
           const parents = makeParents(chapters);
@@ -76,7 +86,7 @@ function HukumIndex() {
                 description={`A comprehensive web site on research and  exploration of Sri Guru Granth Sahib, Amrit Keertan Gutka, Bhai Gurdas Vaaran, Kabit Bhai Gurdaas ,Sri Dasam Granth Sahib, exegesis , Gurbani, Gurbanee vichaar`}
                 keywords="Hukum, Hukumnama, Darbar sahib, Harmandir sahib, Amritsar"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             <section className='inner-actions p-4' >
                 <div className='container'>
@@ -109,9 +119,9 @@ function HukumIndex() {
                                                 {item.childs?.map((c, cIndex) => (
                                                     
                                                     <div className='in-act-wrapper mt-2'>
-                                                        <Link  to={`/hukumnama/ang/${c.pageno}`} className='det-para-huku'><span>{c.title}</span></Link>
+                                                        <Link  href={`/hukumnama/ang/${c.pageno}`} className='det-para-huku'><span>{c.title}</span></Link>
                                                         <div className='actions-mains'>
-                                                            <Link to={`/hukumnama/ang/${c.pageno}`} className='det-no hukum-indx-no resps-humku'><span >{parseInt(c.pageno)}</span></Link>
+                                                            <Link href={`/hukumnama/ang/${c.pageno}`} className='det-no hukum-indx-no resps-humku'><span >{parseInt(c.pageno)}</span></Link>
                                                         </div>
                                                     </div>
                                                
