@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/style.css';
-import '../../../assets/css/cyber.css';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
-import initialFormState from '../../../components/defalutPref';
-import FontChange from '../../../components/FontChange';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/style.css';
+// import '../../../assets/css/cyber.css';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
+import initialFormState from '@/components/defalutPref';
+import FontChange from '@/components/FontChange';
 import { Helmet } from "react-helmet";
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
 
 function CyberHukumnama() {
     const [loader, setLoader] = useState(false);
@@ -35,6 +35,8 @@ function CyberHukumnama() {
     const [hindiFont, setHindiFont] = useState('arial');
     const [englishFont, setEnglishFont] = useState('arial');
     const [hindiSize, setHindiSize] = useState('22');
+         const [currentUrl, setCurrentUrl] = useState("");
+
     useEffect(() => {
         const angNo = Math.floor(Math.random() * 467 + 1).toString();
         console.log('555555555', angNo)
@@ -60,6 +62,13 @@ function CyberHukumnama() {
 
         }
     }, [])
+      useEffect(() => {
+        if (typeof window !== "undefined") {
+          setCurrentUrl(window.location.href);
+        }
+      }, []);
+    
+
     const getChapter = async (ang) => {
         setLoader(true)
         await ApiHelper.get(API.getCyberHukum + '?ang=' + ang + '&type=id')
@@ -82,7 +91,7 @@ function CyberHukumnama() {
                 description={`A comprehensive web site on research and  exploration of Sri Guru Granth Sahib, Amrit Keertan Gutka, Bhai Gurdas Vaaran, Kabit Bhai Gurdaas ,Sri Dasam Granth Sahib, exegesis , Gurbani, Gurbanee vichaar`}
                 keywords="Hukum, Hukumnama, Darbar sahib, Harmandir sahib, Amritsar"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             <section className='section-shabad bannerXX p-5' >
                 <div className='container py-2'>

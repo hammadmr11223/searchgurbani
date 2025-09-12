@@ -6,25 +6,26 @@ import React, { useEffect, useState, useRef } from 'react';
 // import { Link, useLocation, useParams } from "react-router-dom";
 //import imgs from './assets/img/content/ggs_01.jpg'
 import AudioPlayer from 'react-h5-audio-player';
-import { API } from "../config/api";
-import { ApiHelper } from '../helpers/ApiHelper';
-import Spinner from '../components/Spinner';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
+import Spinner from '@/components/Spinner';
 import Form from 'react-bootstrap/Form';
 import ProgressBar from 'react-bootstrap/ProgressBar';
 // import athumb from '../assets/img/audio-thumb.svg';
-import athumb from '../assets/img/audio-thumb.svg';
-import awave from '../assets/img/wave.svg';
+import athumb from '@/assets/img/audio-thumb.svg';
+import awave from '@/assets/img/wave.svg';
 import Switch from 'react-switch';
-import facebook from '../assets/img/facebook.svg';
-import twitter from '../assets/img/twitter.svg';
-import youtube from '../assets/img/youtube.svg';
-import telegram from '../assets/img/telegram.svg';
-import whatsapp from '../assets/img/whatsapp.svg';
-import mail from '../assets/img/mail.svg';
-import FontChange from '../components/FontChange';
-import AngByAng from '../views/GGS/AngByAng';
+import facebook from '@/assets/img/facebook.svg';
+import twitter from '@/assets/img/twitter.svg';
+import youtube from '@/assets/img/youtube.svg';
+import telegram from '@/assets/img/telegram.svg';
+import whatsapp from '@/assets/img/whatsapp.svg';
+import mail from '@/assets/img/mail.svg';
+import FontChange from '@/components/FontChange';
+// import AngByAng from '@/views/GGS/AngByAng';
 import {Helmet} from "react-helmet";
 import HelmetWrapper from './CommonHelmet';
+import Image from 'next/image';
 
 const sgFormState = {  
     showEnglish: false,
@@ -74,6 +75,13 @@ const SGCommonPage = (props) => {
     const [hindiColor, setHindiColor] = useState('rgb(136, 8, 8)');
     const [englishColor, setEnglishColor] = useState('#366732');
     const [pref, setPref] = useState(sgFormState);
+    const [currentUrl, setCurrentUrl] = useState("");
+    
+      useEffect(() => {
+        if (typeof window !== "undefined") {
+          setCurrentUrl(window.location.href);
+        }
+      }, []);
 
     useEffect(() => {
         if (props) {
@@ -179,13 +187,13 @@ const SGCommonPage = (props) => {
     };
     return (
         <div>
-            {/* <HelmetWrapper
+            <HelmetWrapper
                 title={`${props.title}: Page: ${angNo} -: searchgurbani.com`}
                 description={`Explore, Learn, Relish ${props.title} with audio at  searchgurbani.com`}
                 keywords="Japji Sahib, Jaap Sahib, Tvai Prasadh Savaiye, Chaupai Sahib, Anand Sahib, Rehraas Sahib, Kirtan Sohila, Anand Sahib(Bhog), Laavan( Anand Karaj), Asa Ki Vaar, Sukhmani Sahib, Sidh Gosht, Ramkali Sadh, Dhakanee Oankaar, Baavan Akhree, Shabad Hazare, Baarah Maaha, Sukhmana sahib, Dukh Bhanjani Sahib, Salok Sehskritee, Gathaa, Phunhay M: 5, Chaubolay M:5, Salok Kabeer ji, Salok Farid ji, Savaiye M: 1, Savaiye M: 2, Savaiye M: 3, Savaiye M: 4, Savaiye M: 5, Salok M: 9, Akal Ustati, Bachitar Natak"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
-            /> */}
+                url={currentUrl}
+            />
             {loader && <Spinner />}
             <section className='inner-actions p-4' >
                 <div className='container'>
@@ -216,7 +224,9 @@ const SGCommonPage = (props) => {
                                 <button className={`ang-btn-enable ${!isPhonetic && 'ang-btn-disable'} `} onClick={(e) => { e.preventDefault(); handlePhonetic(); }}>Phonetic</button>
                                 <button className={`ang-btn-enable ${!isHindi && 'ang-btn-disable'} `} onClick={(e) => { e.preventDefault(); handleHindi();}}>Hindi</button>
                                 <button className={`ang-btn-enable ${!isEnglish && 'ang-btn-disable'} `} onClick={(e) => { e.preventDefault(); handleEnglish(); }}>English</button>
-                                <button className='action-btn-main mx-2' /* onClick={() =>  window.print()} */onClick={() => window.open(`/baanis/${props.apiName}/page/${headingData.current_page}/print-view`,'Bhai Nand Lal', '_blank', 'height=700,width=700')} ><i className="bi bi-printer"></i></button>
+                               {/*  <button className='action-btn-main mx-2' onClick={() => window.open(`/baanis/${props.apiName}/page/${headingData.current_page}/print-view`,'Bhai Nand Lal', '_blank', 'height=700,width=700')} ><i className="bi bi-printer"></i></button> */}
+                                <button className='action-btn-main mx-2' onClick={() => window.open(`/sundar-gutka/${props.apiName}/page/${headingData.current_page}/print-view`,'Bhai Nand Lal', '_blank', 'height=700,width=700')} ><i className="bi bi-printer"></i></button>
+                                
 
                             </div>
                         </div>
@@ -227,9 +237,9 @@ const SGCommonPage = (props) => {
                 <div className='container-lg'>
                     <div className='d-flex flex-column'>
                         <div className='audio-player-m'>
-                            <img src={athumb} className="img-fluid aud-thumb" alt="Responsive image" />
+                            <Image src={athumb} className="img-fluid aud-thumb" alt="Responsive image" />
 
-                            <img src={awave} className="img-fluid wave" alt="Responsive image" />
+                            <Image src={awave} className="img-fluid wave" alt="Responsive image" />
                         </div>
                         <AudioPlayer
                             autoPlayAfterSrcChange={false}

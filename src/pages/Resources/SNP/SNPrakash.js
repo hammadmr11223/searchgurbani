@@ -1,21 +1,23 @@
 //Gurbani search//
 import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate, useOutletContext } from "react-router";
-import { Link, useLocation } from "react-router-dom";
-import '../../../assets/css/dashboard.css';
-import '../../../assets/css/style.css';
+// import { useNavigate, useOutletContext } from "react-router";
+// import { Link, useLocation } from "react-router-dom";
+// import '../../../assets/css/dashboard.css';
+// import '../../../assets/css/style.css';
 import Axios from 'axios';
-import { API } from "../../../config/api";
-import { ApiHelper } from '../../../helpers/ApiHelper';
+import { API } from "@/config/api";
+import { ApiHelper } from '@/helpers/ApiHelper';
 import Form from 'react-bootstrap/Form';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import Table from 'react-bootstrap/Table';
-import VirtualKeyboard from '../../../components/VirtualKeyboard';
-import charMap from '../../../components/GurumukhiAscii';
-import searchbannar from '../../../assets/img/search-bannar.webp';
+import VirtualKeyboard from '@/components/VirtualKeyboard';
+import charMap from '@/components/GurumukhiAscii';
+import searchbannar from '@/assets/img/search-bannar.webp';
 import { Helmet } from 'react-helmet';
-import HelmetWrapper from '../../../components/CommonHelmet';
+import HelmetWrapper from '@/components/CommonHelmet';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const transliterateToGurumukhi = (input) => {
     return input
@@ -24,7 +26,8 @@ const transliterateToGurumukhi = (input) => {
         .join('');
 };
 function SNPrakash() {
-    const navigate = useNavigate();
+   // const navigate = useNavigate();
+    const router = useRouter()
     const [loader, setLoader] = useState(false);
     const [displayedInput, setDisplayedInput] = useState('');
     const [isKeyboard, setIsKeyBoard] = useState(true);
@@ -33,8 +36,13 @@ function SNPrakash() {
     const [input, setInput] = useState('');
     const [transliterated, setTransliterated] = useState('');   
     const inputRef = useRef(null);
-   
+    const [currentUrl, setCurrentUrl] = useState("");
 
+ useEffect(() => {
+            if (typeof window !== "undefined") {
+              setCurrentUrl(window.location.href);
+            }
+          }, []);
     const handleKeyDown = (event) => {
         const char = event.key;
         if (charMap[char]) {
@@ -80,7 +88,8 @@ function SNPrakash() {
             })
     }
     const handleAlphaClick = (alpha) => {
-        navigate('/maansarovar/words', { state: { Word: alpha } })
+       // navigate('/maansarovar/words', { state: { Word: alpha } })
+         router.push(`/maansarovar/words?word=${encodeURIComponent(alpha)}`);
     };
     const handleItemClick = (item) => {
         setInput(item.word);  // Set the selected word to input field
@@ -94,7 +103,7 @@ function SNPrakash() {
                 description={`A comprehensive web site on research and  exploration of Sri Guru Granth Sahib, Amrit Keertan Gutka, Bhai Gurdas Vaaran, Kabit Bhai Gurdaas ,Sri Dasam Granth Sahib, exegesis , Gurbani, Gurbanee vichaar`}
                 keywords="Hukum, Hukumnama, Darbar sahib, Harmandir sahib, Amritsar"
                 image="https://www.searchgurbani.com/assets/img/sg-ggs1.png"
-                url={window.location.href}
+                url={currentUrl}
             />
             {/* <section className='section-1'>
                 <div className=" justify-content-md-center align-items-center">
@@ -129,9 +138,9 @@ function SNPrakash() {
                             Suraj Prakash in shorter, popular form, is worthy to rank with the classics in this genre.
                         </p>
                         <div className='col-lg-12 d-flex-justify-content-end ang-ang mt-2 mb-3 mb-align p-0'>
-                            <Link to={`/sri-nanak-prakash/chapters/1`}><div className='sub-head-snp'>Section 1 Chapter Index</div></Link>
-                            <Link to={`/sri-nanak-prakash/chapters/2`}><div className='sub-head-snp'>Section 2 Chapter Index</div></Link>
-                            <Link to={`/sri-nanak-prakash/page`}><div className='sub-head-snp'>Browse Page by Page</div></Link>
+                            <Link href={`/Resources/SNP/chapters/1`}><div className='sub-head-snp'>Section 1 Chapter Index</div></Link>
+                            <Link href={`/Resources/SNP/chapters/2`}><div className='sub-head-snp'>Section 2 Chapter Index</div></Link>
+                            <Link href={`/Resources/SNP/page`}><div className='sub-head-snp'>Browse Page by Page</div></Link>
                         </div>
                         <h4 className='inner-heading text-center text-dark' > Sri Nanak Prakash</h4>
                         <div className='position-relative my-3'>
@@ -141,7 +150,17 @@ function SNPrakash() {
                                 onChange={handleChange}
                                 onKeyDown={handleKeyDown}
                             />
-                            <div class="input-group-append"><button class="btn btn-outline-secondary search-divz" type="button" onClick={() => input !== "" ? navigate('/sri-nanak-prakash/search-preview', { state: { Word: input } }) : null}><i class="bi bi-search"></i></button></div>
+                           {/*  <div class="input-group-append"><button class="btn btn-outline-secondary search-divz" type="button" onClick={() => input !== "" ? navigate('/sri-nanak-prakash/search-preview', { state: { Word: input } }) : null}><i class="bi bi-search"></i></button></div> */}
+
+                            <div className="input-group-append">
+      <button
+        className="btn btn-outline-secondary search-divz"
+        type="button"
+        onClick={() => input !== '' ? router.push(`/Resources/SNP/SNPrakashSearchView?word=${encodeURIComponent(input)}`) : null}
+      >
+        <i className="bi bi-search"></i>
+      </button>
+    </div>
                             </div>
 
                     </div>
